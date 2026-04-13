@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<section class="auth-wrapper">
+    <div class="auth-background-shape shape-1"></div>
+    <div class="auth-background-shape shape-2"></div>
+
+    <div class="auth-card">
+        <div class="auth-header text-center">
+            <h2>Welcome Back</h2>
+            <p>Login to access your private stock dashboard</p>
+        </div>
+
+        <form method="POST">
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="email" name="email" class="form-control auth-input" placeholder="Enter your email" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Password</label>
+                <input type="password" name="password" class="form-control auth-input" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="btn auth-main-btn w-100">Login</button>
+        </form>
+
+        <div class="auth-footer-text">
+            Don’t have an account?
+            <a href="{{ url_for('signup') }}">Open Account</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

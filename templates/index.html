@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Price Prediction</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: #38bdf8;
+        }
+
+        .heading p {
+            color: #cbd5e1;
+            font-size: 16px;
+        }
+
+        .form-box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 18px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        input[type="text"] {
+            padding: 14px;
+            width: 300px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        button {
+            padding: 14px 22px;
+            border: none;
+            border-radius: 10px;
+            background: #38bdf8;
+            color: #0f172a;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+            transform: translateY(-2px);
+        }
+
+        .error-box {
+            background: #7f1d1d;
+            color: #fecaca;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+
+        .card h3 {
+            color: #93c5fd;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .card p {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .signal-buy {
+            color: #22c55e;
+        }
+
+        .signal-sell {
+            color: #ef4444;
+        }
+
+        .signal-hold {
+            color: #facc15;
+        }
+
+        .chart-box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+
+        .stock-name {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #7dd3fc;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .heading h1 {
+                font-size: 28px;
+            }
+
+            input[type="text"] {
+                width: 100%;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="heading">
+            <h1>Stock Price Prediction App</h1>
+            <p>Predict stock movement using LSTM, Linear Regression, and ARIMA</p>
+        </div>
+
+        <div class="form-box">
+            <form method="POST">
+                <input
+                    type="text"
+                    name="stock"
+                    placeholder="Enter stock symbol (e.g. AAPL, TSLA, MSFT)"
+                    value="{{ stock if stock else '' }}"
+                    required
+                >
+                <button type="submit">Analyze Stock</button>
+            </form>
+        </div>
+
+        {% if error %}
+            <div class="error-box">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        {% if stock %}
+            <div class="stock-name">
+                Results for {{ stock }}
+            </div>
+        {% endif %}
+
+        {% if close_price is not none %}
+        <div class="result-grid">
+
+            <div class="card">
+                <h3>Open Price</h3>
+                <p>{{ "%.2f"|format(open_price) }}</p>
+            </div>
+
+            <div class="card">
+                <h3>High Price</h3>
+                <p>{{ "%.2f"|format(high_price) }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Low Price</h3>
+                <p>{{ "%.2f"|format(low_price) }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Close Price</h3>
+                <p>{{ "%.2f"|format(close_price) }}</p>
+            </div>
+
+            {% if prediction is not none %}
+            <div class="card">
+                <h3>LSTM Prediction</h3>
+                <p>{{ "%.2f"|format(prediction) }}</p>
+            </div>
+            {% endif %}
+
+            {% if lr_pred is not none %}
+            <div class="card">
+                <h3>Linear Regression</h3>
+                <p>{{ "%.2f"|format(lr_pred) }}</p>
+            </div>
+            {% endif %}
+
+            {% if arima_pred is not none %}
+            <div class="card">
+                <h3>ARIMA Prediction</h3>
+                <p>{{ "%.2f"|format(arima_pred) }}</p>
+            </div>
+            {% endif %}
+
+            {% if signal %}
+            <div class="card">
+                <h3>Signal</h3>
+                <p class="
+                    {% if signal == 'BUY' %}signal-buy
+                    {% elif signal == 'SELL' %}signal-sell
+                    {% else %}signal-hold
+                    {% endif %}
+                ">
+                    {{ signal }}
+                </p>
+            </div>
+            {% endif %}
+
+        </div>
+        {% endif %}
+
+        {% if graph %}
+        <div class="chart-box">
+            {{ graph|safe }}
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

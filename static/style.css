@@ -1,0 +1,823 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f4f7fc;
+    color: #1f2937;
+}
+
+.custom-navbar {
+    background: rgba(255, 255, 255, 0.92);
+    border-bottom: 1px solid #e5e7eb;
+    backdrop-filter: blur(10px);
+}
+
+.brand-logo {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #1677ff !important;
+    letter-spacing: -1px;
+}
+
+.brand-logo span {
+    color: #7fb4ff;
+}
+
+.nav-link {
+    color: #5c667a !important;
+    font-weight: 600;
+    margin: 0 8px;
+}
+
+.nav-link:hover {
+    color: #1677ff !important;
+}
+
+.nav-search {
+    background: #f8fafc;
+    border: 1px solid #dbe3ef;
+    border-radius: 14px;
+    padding: 10px 14px;
+    width: 380px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-search input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 0.95rem;
+}
+
+.search-icon {
+    color: #6b7280;
+    font-size: 1rem;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-btn {
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-weight: 600;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #1677ff, #0b57d0);
+    border: none;
+}
+
+.welcome-user {
+    font-weight: 600;
+    color: #374151;
+}
+
+.hero-section {
+    background:
+        radial-gradient(circle at center, rgba(22, 119, 255, 0.12), transparent 45%),
+        linear-gradient(180deg, #edf4ff 0%, #f7faff 100%);
+    padding: 35px 0 70px;
+    overflow: hidden;
+}
+
+.market-card-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+    margin-bottom: 60px;
+}
+
+.market-mini-card {
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    padding: 18px;
+    border: 1px solid #e6ecf5;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+}
+
+.market-name {
+    font-size: 0.95rem;
+    color: #6b7280;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.market-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.market-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #374151;
+}
+
+.market-change {
+    color: #57a61a;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.hero-center {
+    text-align: center;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.hero-center h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 18px;
+    color: #374151;
+}
+
+.hero-center h1 span {
+    color: #1677ff;
+}
+
+.hero-center p {
+    font-size: 1.35rem;
+    color: #5d6778;
+    margin-bottom: 28px;
+}
+
+.hero-search {
+    max-width: 780px;
+    margin: 0 auto 20px;
+    background: rgba(255,255,255,0.95);
+    border: 1px solid #dce4f0;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+}
+
+.hero-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    background: transparent;
+}
+
+.quick-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.quick-tags a {
+    background: #ffffff;
+    border: 1px solid #dfe6f1;
+    padding: 8px 16px;
+    border-radius: 999px;
+    color: #6b7280;
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+
+.quick-tags a:hover {
+    color: #1677ff;
+    border-color: #1677ff;
+}
+
+.section-title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 28px;
+    color: #374151;
+}
+
+.section-title span {
+    color: #1677ff;
+}
+
+.scanner-section,
+.trending-section {
+    padding: 70px 0;
+}
+
+.scanner-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.scanner-card {
+    background: #fff;
+    border: 1px solid #e5eaf3;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+}
+
+.scanner-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.scanner-stock {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.stock-name {
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.stock-desc {
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+.stock-price {
+    font-weight: 700;
+    text-align: right;
+}
+
+.stock-change {
+    font-weight: 700;
+    text-align: right;
+}
+
+.positive {
+    color: #57a61a;
+}
+
+.negative {
+    color: #e15757;
+}
+
+.trend-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 18px;
+}
+
+.trend-card {
+    background: #fff;
+    border: 1px solid #e6ecf5;
+    border-radius: 18px;
+    padding: 22px 18px;
+    min-height: 130px;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
+}
+
+.trend-icon {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+}
+
+.trend-text {
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.custom-screen-section {
+    padding: 30px 0 70px;
+}
+
+.custom-screen-banner {
+    position: relative;
+    background: linear-gradient(135deg, #001a57, #00103a);
+    border-radius: 24px;
+    padding: 42px;
+    color: #fff;
+    overflow: hidden;
+}
+
+.custom-left h2 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.custom-left p {
+    font-size: 1.08rem;
+    color: rgba(255,255,255,0.82);
+    max-width: 720px;
+    margin-bottom: 26px;
+}
+
+.create-screen-btn {
+    padding: 14px 24px;
+    border-radius: 14px;
+    font-weight: 700;
+}
+
+.custom-bolt {
+    position: absolute;
+    right: 50px;
+    top: 20px;
+    font-size: 7rem;
+    opacity: 0.9;
+}
+
+.auth-wrapper {
+    min-height: calc(100vh - 76px);
+    background: radial-gradient(circle at top left, rgba(22,119,255,0.20), transparent 30%),
+                radial-gradient(circle at bottom right, rgba(0,26,87,0.26), transparent 35%),
+                linear-gradient(135deg, #edf4ff, #f6f9ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+}
+
+.auth-background-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+}
+
+.shape-1 {
+    width: 260px;
+    height: 260px;
+    background: rgba(22,119,255,0.25);
+    top: 40px;
+    left: 80px;
+}
+
+.shape-2 {
+    width: 280px;
+    height: 280px;
+    background: rgba(0,26,87,0.22);
+    bottom: 40px;
+    right: 100px;
+}
+
+.auth-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 470px;
+    background: rgba(255,255,255,0.78);
+    border: 1px solid rgba(255,255,255,0.65);
+    backdrop-filter: blur(16px);
+    border-radius: 26px;
+    padding: 36px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.10);
+}
+
+.auth-header h2 {
+    font-size: 2.1rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #1f2937;
+}
+
+.auth-header p {
+    color: #5f6b7a;
+    margin-bottom: 24px;
+}
+
+.auth-input {
+    border-radius: 14px;
+    border: 1px solid #dce4f0;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.92);
+}
+
+.auth-input:focus {
+    box-shadow: 0 0 0 3px rgba(22,119,255,0.16);
+    border-color: #1677ff;
+}
+
+.auth-main-btn {
+    margin-top: 8px;
+    background: linear-gradient(135deg, #1677ff, #0b57d0);
+    border: none;
+    border-radius: 14px;
+    padding: 13px;
+    font-weight: 700;
+    color: white;
+}
+
+.auth-footer-text {
+    margin-top: 18px;
+    text-align: center;
+    color: #667085;
+}
+
+.auth-footer-text a {
+    color: #1677ff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.stock-header-card {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: white;
+    border-radius: 22px;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 16px 30px rgba(15, 23, 42, 0.18);
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.stock-header-left h1 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.stock-date {
+    margin: 0;
+    color: rgba(255,255,255,0.82);
+    font-size: 1rem;
+}
+
+.stock-header-right {
+    text-align: right;
+}
+
+.stock-main-price {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.stock-change-badge {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.positive-badge {
+    background: rgba(34, 197, 94, 0.18);
+    color: #bbf7d0;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.negative-badge {
+    background: rgba(239, 68, 68, 0.18);
+    color: #fecaca;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.metric-card,
+.prediction-card,
+.trend-summary-card,
+.chart-card {
+    background: white;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e7edf5;
+    height: 100%;
+}
+
+.metric-label,
+.prediction-label {
+    color: #64748b;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.metric-value,
+.prediction-value {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.highlight-card {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border: 1px solid #bfdbfe;
+}
+
+.signal-panel {
+    background: linear-gradient(135deg, #0f172a, #111827);
+    border-radius: 20px;
+    padding: 24px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.16);
+}
+
+.signal-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.signal-note {
+    color: rgba(255,255,255,0.78);
+    font-size: 0.95rem;
+}
+
+.main-signal-badge {
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.buy-signal {
+    background: rgba(34, 197, 94, 0.18);
+    color: #bbf7d0;
+    border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.sell-signal {
+    background: rgba(239, 68, 68, 0.18);
+    color: #fecaca;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.hold-signal {
+    background: rgba(245, 158, 11, 0.18);
+    color: #fde68a;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.chart-card-header {
+    margin-bottom: 14px;
+}
+
+.chart-card-header h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.chart-card-header p {
+    margin: 0;
+    color: #64748b;
+}
+
+/* NEWS */
+.news-topbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: end;
+    flex-wrap: wrap;
+}
+
+.news-subtext {
+    color: #64748b;
+    margin: 0;
+}
+
+.news-search-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.news-search-form input {
+    min-width: 260px;
+    border: 1px solid #dce4f0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    outline: none;
+}
+
+.news-search-form button {
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1677ff, #0b57d0);
+    color: white;
+    padding: 12px 18px;
+    font-weight: 700;
+}
+
+.news-grid-scroll {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-height: 1000px;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+.news-card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.news-card {
+    background: #fff;
+    border: 1px solid #e7edf5;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    transition: transform 0.2s ease;
+    height: 100%;
+}
+
+.news-card:hover {
+    transform: translateY(-4px);
+}
+
+.news-card-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background: #edf2f7;
+}
+
+.placeholder-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-weight: 700;
+}
+
+.news-card-body {
+    padding: 18px;
+}
+
+.news-source-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.news-source {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1677ff;
+}
+
+.news-date {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.news-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 10px;
+    color: #0f172a;
+}
+
+.news-description {
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.news-read-more {
+    color: #1677ff;
+    font-weight: 700;
+}
+
+@media (max-width: 1400px) {
+    .market-card-row,
+    .scanner-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .trend-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .news-grid-scroll {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .hero-center h1 {
+        font-size: 2.6rem;
+    }
+
+    .market-card-row,
+    .scanner-grid,
+    .trend-grid,
+    .news-grid-scroll {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-search {
+        width: 100%;
+        margin: 18px 0;
+    }
+
+    .nav-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 10px;
+    }
+
+    .stock-header-card,
+    .signal-panel {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .stock-header-right {
+        text-align: left;
+    }
+
+    .custom-bolt {
+        display: none;
+    }
+}
+
+
+.watchlist-action-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.stock-news-section {
+    margin-top: 20px;
+}
+
+.section-header-row {
+    margin-bottom: 20px;
+}
+
+.section-header-row h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.stock-news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.watchlist-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e7edf5;
+    height: 100%;
+}
+
+.watchlist-card h3 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.watchlist-card p {
+    color: #64748b;
+    margin-bottom: 16px;
+}
+
+.watchlist-card-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 1400px) {
+    .stock-news-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .stock-news-grid {
+        grid-template-columns: 1fr;
+    }
+}

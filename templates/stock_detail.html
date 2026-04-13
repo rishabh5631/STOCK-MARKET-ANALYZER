@@ -1,0 +1,272 @@
+{% extends "base.html" %}
+
+{% block title %}Stock Detail{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% else %}
+
+    <div class="stock-header-card mb-4">
+        <div class="stock-header-left">
+            <h1>{{ stock }}</h1>
+            <p class="stock-date">Latest market data: {{ latest_date }}</p>
+        </div>
+
+        <div class="stock-header-right">
+            <div class="stock-main-price">₹ {{ "%.2f"|format(close_price) }}</div>
+            <div class="stock-change-badge {% if price_change >= 0 %}positive-badge{% else %}negative-badge{% endif %}">
+                {% if price_change >= 0 %}+{% endif %}{{ "%.2f"|format(price_change) }}
+                ({{ "%.2f"|format(percent_change) }}%)
+            </div>
+        </div>
+    </div>
+
+    <div class="watchlist-action-row mb-4">
+        {% if current_user.is_authenticated %}
+            {% if watchlisted %}
+                <a href="{{ url_for('remove_from_watchlist', symbol=stock) }}" class="btn btn-danger">
+                    Remove from Watchlist
+                </a>
+            {% else %}
+                <a href="{{ url_for('add_to_watchlist', symbol=stock) }}" class="btn btn-primary">
+                    Add to Watchlist
+                </a>
+            {% endif %}
+        {% else %}
+            <a href="{{ url_for('login') }}" class="btn btn-outline-primary">
+                Login to Save in Watchlist
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="metric-card">
+                <div class="metric-label">Open</div>
+                <div class="metric-value">₹ {{ "%.2f"|format(open_price) }}</div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="metric-card">
+                <div class="metric-label">High</div>
+                <div class="metric-value">₹ {{ "%.2f"|format(high_price) }}</div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="metric-card">
+                <div class="metric-label">Low</div>
+                <div class="metric-value">₹ {{ "%.2f"|format(low_price) }}</div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="metric-card">
+                <div class="metric-label">Previous Close</div>
+                <div class="metric-value">₹ {{ "%.2f"|format(prev_close) }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="signal-panel mb-4">
+        <div class="signal-left">
+            <div class="signal-title">Next Day Opening View</div>
+            <div class="signal-note">Based on model estimates from multiple methods</div>
+        </div>
+
+        <div class="signal-right">
+            <div class="main-signal-badge
+                {% if signal == 'BUY' %}
+                    buy-signal
+                {% elif signal == 'SELL' %}
+                    sell-signal
+                {% else %}
+                    hold-signal
+                {% endif %}
+            ">
+                {{ signal }}
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="prediction-card">
+                <div class="prediction-label">Linear Regression</div>
+                <div class="prediction-value">
+                    {% if lr_pred is not none %}₹ {{ "%.2f"|format(lr_pred) }}{% else %}N/A{% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="prediction-card">
+                <div class="prediction-label">ARIMA</div>
+                <div class="prediction-value">
+                    {% if arima_pred is not none %}₹ {{ "%.2f"|format(arima_pred) }}{% else %}N/A{% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="prediction-card">
+                <div class="prediction-label">Deep Learning</div>
+                <div class="prediction-value">
+                    {% if dl_pred is not none %}₹ {{ "%.2f"|format(dl_pred) }}{% else %}N/A{% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="prediction-card highlight-card">
+                <div class="prediction-label">Average Tomorrow Price</div>
+                <div class="prediction-value">
+                    {% if avg_pred is not none %}₹ {{ "%.2f"|format(avg_pred) }}{% else %}N/A{% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="prediction-card">
+                <div class="prediction-label">Confidence</div>
+                <div class="prediction-value">{{ confidence }}</div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="prediction-card">
+                <div class="prediction-label">Model Agreement Score</div>
+                <div class="prediction-value">{{ agreement_score }}%</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="prediction-card">
+                <div class="prediction-label">RSI</div>
+                <div class="prediction-value">
+                    {% if rsi_value is not none %}{{ "%.2f"|format(rsi_value) }}{% else %}N/A{% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="prediction-card">
+                <div class="prediction-label">MACD</div>
+                <div class="prediction-value">
+                    {% if macd_value is not none %}{{ "%.2f"|format(macd_value) }}{% else %}N/A{% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="prediction-card">
+                <div class="prediction-label">MACD Signal</div>
+                <div class="prediction-value">
+                    {% if macd_signal_value is not none %}{{ "%.2f"|format(macd_signal_value) }}{% else %}N/A{% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="prediction-card">
+                <div class="prediction-label">Bollinger Range</div>
+                <div class="prediction-value">
+                    {% if boll_lower is not none and boll_upper is not none %}
+                        {{ "%.2f"|format(boll_lower) }} - {{ "%.2f"|format(boll_upper) }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="trend-summary-card mb-4">
+        <h3>Prediction Explanation</h3>
+        <p><strong>{{ explanation_summary }}</strong></p>
+
+        {% if explanation_reasons %}
+            <ul class="mt-3">
+                {% for reason in explanation_reasons %}
+                    <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+
+    <div class="trend-summary-card mb-4">
+        <h3>Tomorrow Estimate Summary</h3>
+        <p>
+            The current closing price is <strong>₹ {{ "%.2f"|format(close_price) }}</strong>.
+            {% if avg_pred is not none %}
+                The combined model estimate for tomorrow is
+                <strong>₹ {{ "%.2f"|format(avg_pred) }}</strong>.
+                This suggests an expected move of
+                <strong class="{% if expected_move >= 0 %}text-success{% else %}text-danger{% endif %}">
+                    {% if expected_move >= 0 %}+{% endif %}{{ "%.2f"|format(expected_move) }}
+                    ({{ "%.2f"|format(expected_move_percent) }}%)
+                </strong>.
+            {% else %}
+                Prediction data is not available right now.
+            {% endif %}
+        </p>
+    </div>
+
+    <div class="chart-card mb-5">
+        <div class="chart-card-header">
+            <h3>Price Chart</h3>
+            <p>Candlestick + 20 Day Moving Average + Bollinger Bands + Volume</p>
+        </div>
+        {{ graph|safe }}
+    </div>
+
+    <div class="stock-news-section">
+        <div class="section-header-row">
+            <h2>News Related to {{ stock }}</h2>
+        </div>
+
+        {% if articles %}
+        <div class="stock-news-grid">
+            {% for article in articles %}
+            <a href="{{ article.url }}" target="_blank" class="news-card-link">
+                <div class="news-card">
+                    {% if article.image %}
+                        <img src="{{ article.image }}" alt="News image" class="news-card-image">
+                    {% else %}
+                        <div class="news-card-image placeholder-image">No Image</div>
+                    {% endif %}
+
+                    <div class="news-card-body">
+                        <div class="news-source-row">
+                            <span class="news-source">{{ article.source }}</span>
+                            <span class="news-date">{{ article.published_at }}</span>
+                        </div>
+
+                        <h3 class="news-title">{{ article.title }}</h3>
+
+                        {% if article.description %}
+                        <p class="news-description">{{ article.description }}</p>
+                        {% endif %}
+
+                        <div class="news-read-more">Read full article →</div>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="alert alert-secondary">No related live news found for this stock right now.</div>
+        {% endif %}
+    </div>
+
+    {% endif %}
+</div>
+{% endblock %}

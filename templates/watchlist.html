@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Watchlist{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">My Watchlist</h1>
+
+    {% if items %}
+    <div class="row g-4">
+        {% for item in items %}
+        <div class="col-md-4">
+            <div class="watchlist-card">
+                <h3>{{ item.stock_symbol }}</h3>
+                <p>Added on {{ item.added_at.strftime("%d %b %Y") }}</p>
+
+                <div class="watchlist-card-actions">
+                    <a href="{{ url_for('stock_detail', symbol=item.stock_symbol) }}" class="btn btn-primary btn-sm">
+                        View Stock
+                    </a>
+                    <a href="{{ url_for('remove_from_watchlist', symbol=item.stock_symbol) }}" class="btn btn-outline-danger btn-sm">
+                        Remove
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-secondary">Your watchlist is empty.</div>
+    {% endif %}
+</div>
+{% endblock %}

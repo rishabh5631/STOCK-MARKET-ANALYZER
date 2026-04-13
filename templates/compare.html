@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Compare Stocks{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">Compare Two Stocks</h1>
+
+    <div class="card p-4 shadow-sm mb-4">
+        <form method="POST" class="row g-3">
+            <div class="col-md-5">
+                <label class="form-label">First Stock Symbol</label>
+                <input type="text" name="stock1" class="form-control" placeholder="Example: AAPL" value="{{ stock1 if stock1 else '' }}" required>
+            </div>
+
+            <div class="col-md-5">
+                <label class="form-label">Second Stock Symbol</label>
+                <input type="text" name="stock2" class="form-control" placeholder="Example: MSFT" value="{{ stock2 if stock2 else '' }}" required>
+            </div>
+
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">Compare</button>
+            </div>
+        </form>
+    </div>
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    {% if result1 and result2 %}
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card p-4 shadow-sm h-100">
+                <h3 class="mb-3">{{ result1.symbol }}</h3>
+                <p><strong>Close Price:</strong> ₹ {{ result1.close_price }}</p>
+                <p><strong>Average Prediction:</strong> {% if result1.avg_pred is not none %}₹ {{ result1.avg_pred }}{% else %}N/A{% endif %}</p>
+                <p><strong>Signal:</strong> {{ result1.signal }}</p>
+                <p><strong>Confidence:</strong> {{ result1.confidence }}</p>
+                <p><strong>Agreement Score:</strong> {{ result1.agreement_score }}%</p>
+                <p><strong>RSI:</strong> {{ result1.rsi if result1.rsi is not none else "N/A" }}</p>
+                <p><strong>Daily % Change:</strong> {{ result1.pct_change }}%</p>
+                <a href="{{ url_for('stock_detail', symbol=result1.symbol) }}" class="btn btn-outline-primary">View Stock</a>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card p-4 shadow-sm h-100">
+                <h3 class="mb-3">{{ result2.symbol }}</h3>
+                <p><strong>Close Price:</strong> ₹ {{ result2.close_price }}</p>
+                <p><strong>Average Prediction:</strong> {% if result2.avg_pred is not none %}₹ {{ result2.avg_pred }}{% else %}N/A{% endif %}</p>
+                <p><strong>Signal:</strong> {{ result2.signal }}</p>
+                <p><strong>Confidence:</strong> {{ result2.confidence }}</p>
+                <p><strong>Agreement Score:</strong> {{ result2.agreement_score }}%</p>
+                <p><strong>RSI:</strong> {{ result2.rsi if result2.rsi is not none else "N/A" }}</p>
+                <p><strong>Daily % Change:</strong> {{ result2.pct_change }}%</p>
+                <a href="{{ url_for('stock_detail', symbol=result2.symbol) }}" class="btn btn-outline-primary">View Stock</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

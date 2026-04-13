@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}News{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="news-topbar mb-4">
+        <div>
+            <h1 class="mb-1">Live Market News</h1>
+            <p class="news-subtext">Real-time business headlines with source, image, and published time</p>
+        </div>
+
+        <form method="GET" action="{{ url_for('news') }}" class="news-search-form">
+            <input type="text" name="q" value="{{ query }}" placeholder="Search news topic">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    {% if articles %}
+    <div class="news-grid-scroll">
+        {% for article in articles %}
+        <a href="{{ article.url }}" target="_blank" class="news-card-link">
+            <div class="news-card">
+                {% if article.image %}
+                    <img src="{{ article.image }}" alt="News image" class="news-card-image">
+                {% else %}
+                    <div class="news-card-image placeholder-image">No Image</div>
+                {% endif %}
+
+                <div class="news-card-body">
+                    <div class="news-source-row">
+                        <span class="news-source">{{ article.source }}</span>
+                        <span class="news-date">{{ article.published_at }}</span>
+                    </div>
+
+                    <h3 class="news-title">{{ article.title }}</h3>
+
+                    {% if article.description %}
+                    <p class="news-description">{{ article.description }}</p>
+                    {% endif %}
+
+                    <div class="news-read-more">Read full article →</div>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-warning">
+        No live news found right now. Check your API key or try another search term.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

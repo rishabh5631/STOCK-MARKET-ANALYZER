@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Screeners{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">Screeners</h1>
+
+    <div class="row mb-4">
+        {% for item in screener_list %}
+        <div class="col-md-4 mb-3">
+            <a href="{{ url_for('screeners', type=item.type) if item.type is defined else '#' }}" class="text-decoration-none">
+                <div class="card p-3 shadow-sm h-100 {% if active_type == item.type %}border border-primary{% endif %}">
+                    <h5 class="mb-2">{{ item.label if item.label is defined else item }}</h5>
+                    <p class="text-muted mb-0">Click to view matching stocks</p>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if screener_title %}
+    <div class="card p-4 shadow-sm">
+        <h3 class="mb-3">{{ screener_title }}</h3>
+
+        {% if screener_results %}
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Close Price</th>
+                        <th>Trend</th>
+                        <th>% Change</th>
+                        <th>MA20</th>
+                        <th>Volume</th>
+                        <th>Avg Vol 20</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in screener_results %}
+                    <tr>
+                        <td>{{ item.symbol }}</td>
+                        <td>₹ {{ item.close_price }}</td>
+                        <td>{{ item.trend }}</td>
+                        <td class="{% if item.pct_change >= 0 %}text-success{% else %}text-danger{% endif %}">
+                            {% if item.pct_change >= 0 %}+{% endif %}{{ item.pct_change }}%
+                        </td>
+                        <td>{{ item.ma20 }}</td>
+                        <td>{{ item.volume }}</td>
+                        <td>{{ item.avg_vol20 }}</td>
+                        <td>
+                            <a href="{{ url_for('stock_detail', symbol=item.symbol) }}" class="btn btn-primary btn-sm">
+                                View Stock
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <div class="alert alert-secondary mb-0">
+                No stocks matched this screener right now.
+            </div>
+        {% endif %}
+    </div>
+    {% else %}
+    <div class="card p-4 shadow-sm">
+        <p class="mb-0">Select any screener above to see live matching results.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

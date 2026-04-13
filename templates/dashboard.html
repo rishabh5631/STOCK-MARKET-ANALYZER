@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">Welcome, {{ current_user.username }}</h1>
+
+    <div class="card p-4 shadow-sm mb-4">
+        <form method="POST">
+            <label class="form-label">Enter Stock Symbol</label>
+            <input type="text" name="stock" class="form-control mb-3" placeholder="Example: RELIANCE.NS or AAPL" required>
+            <button type="submit" class="btn btn-primary">Predict</button>
+        </form>
+    </div>
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    {% if stock %}
+    <div class="card p-4 shadow-sm mb-4">
+        <h3>{{ stock }} Prediction Result</h3>
+        <p><strong>Open:</strong> {{ open_price }}</p>
+        <p><strong>High:</strong> {{ high_price }}</p>
+        <p><strong>Low:</strong> {{ low_price }}</p>
+        <p><strong>Close:</strong> {{ close_price }}</p>
+        <p><strong>Linear Regression Prediction:</strong> {{ lr_pred }}</p>
+        <p><strong>ARIMA Prediction:</strong> {{ arima_pred }}</p>
+        <p><strong>Deep Learning Prediction:</strong> {{ prediction }}</p>
+        <p><strong>Average Prediction:</strong> {{ avg_pred }}</p>
+        <p><strong>Signal:</strong> {{ signal }}</p>
+        <p><strong>Confidence:</strong> {{ confidence }}</p>
+        <p><strong>Agreement Score:</strong> {{ agreement_score }}%</p>
+    </div>
+    {% endif %}
+
+    {% if graph %}
+    <div class="card p-3 shadow-sm mb-4">
+        {{ graph|safe }}
+    </div>
+    {% endif %}
+
+    <div class="mt-3 d-flex gap-2">
+        <a href="{{ url_for('watchlist') }}" class="btn btn-outline-primary">View Watchlist</a>
+        <a href="{{ url_for('history') }}" class="btn btn-outline-primary">View Prediction History</a>
+    </div>
+</div>
+{% endblock %}

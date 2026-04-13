@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+    <div class="container">
+        <div class="market-card-row">
+            {% for card in market_cards %}
+            <div class="market-mini-card">
+                <div class="market-name">{{ card.name }}</div>
+                <div class="market-bottom">
+                    <span class="market-value">{{ card.value }}</span>
+                    <span class="market-change">{{ card.change }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="hero-center">
+            <h1><span>Stock Screener</span> for Indian Stocks</h1>
+            <p>Track markets, explore stocks, and use powerful tools after login.</p>
+
+            <form class="hero-search" method="GET" action="{{ url_for('search') }}">
+                <span class="search-icon">⌕</span>
+                <input type="text" name="stock" placeholder="Search for companies and stocks">
+            </form>
+
+            <div class="quick-tags">
+                <a href="{{ url_for('stock_detail', symbol='RELIANCE.NS') }}">Reliance</a>
+                <a href="{{ url_for('stock_detail', symbol='TCS.NS') }}">TCS</a>
+                <a href="{{ url_for('stock_detail', symbol='INFY.NS') }}">Infosys</a>
+                <a href="{{ url_for('stock_detail', symbol='HDFCBANK.NS') }}">HDFC Bank</a>
+                <a href="{{ url_for('stock_detail', symbol='ICICIBANK.NS') }}">ICICI Bank</a>
+                <a href="{{ url_for('stock_detail', symbol='TATAMOTORS.NS') }}">Tata Motors</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="scanner-section container">
+    <h2 class="section-title"><span>Live</span> Market Overview</h2>
+
+    <div class="scanner-grid">
+        {% for item in live_scanner_cards %}
+        <div class="scanner-card">
+            <h3>{{ item.title }}</h3>
+            {% for stock in item.stocks %}
+            <div class="scanner-stock">
+                <div>
+                    <div class="stock-name">{{ stock[0] }}</div>
+                    <div class="stock-desc">Recent market update</div>
+                </div>
+                <div class="stock-meta">
+                    <div class="stock-price">{{ stock[1] }}</div>
+                    <div class="stock-change {% if '-' in stock[2] %}negative{% else %}positive{% endif %}">
+                        {{ stock[2] }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="trending-section container">
+    <h2 class="section-title">🔥 <span>Trending</span> Screeners</h2>
+
+    <div class="trend-grid">
+        {% for card in trending_cards %}
+        <div class="trend-card">
+            <div class="trend-icon">📊</div>
+            <div class="trend-text">{{ card }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="container py-5">
+    <h2 class="section-title mb-4">📈 <span>Live</span> Movers</h2>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card p-4 shadow-sm h-100">
+                <h4 class="mb-3">Top Gainers</h4>
+                {% if top_gainers %}
+                    {% for item in top_gainers %}
+                    <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                        <div>
+                            <div class="fw-semibold">{{ item.symbol }}</div>
+                            <small>₹ {{ item.close_price }}</small>
+                        </div>
+                        <div class="text-success fw-bold">
+                            {% if item.pct_change >= 0 %}+{% endif %}{{ item.pct_change }}%
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="mb-0">No data available.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 shadow-sm h-100">
+                <h4 class="mb-3">Top Losers</h4>
+                {% if top_losers %}
+                    {% for item in top_losers %}
+                    <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                        <div>
+                            <div class="fw-semibold">{{ item.symbol }}</div>
+                            <small>₹ {{ item.close_price }}</small>
+                        </div>
+                        <div class="text-danger fw-bold">
+                            {{ item.pct_change }}%
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="mb-0">No data available.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 shadow-sm h-100">
+                <h4 class="mb-3">Most Active</h4>
+                {% if most_active %}
+                    {% for item in most_active %}
+                    <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                        <div>
+                            <div class="fw-semibold">{{ item.symbol }}</div>
+                            <small>₹ {{ item.close_price }}</small>
+                        </div>
+                        <div class="fw-bold">
+                            {{ item.volume }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="mb-0">No data available.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="custom-screen-section">
+    <div class="container">
+        <div class="custom-screen-banner">
+            <div class="custom-left">
+                <h2>Create Your Custom Screens</h2>
+                <p>Login and build your own stock screeners and save your analysis privately.</p>
+
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary create-screen-btn">Go to Dashboard</a>
+                {% else %}
+                    <a href="{{ url_for('signup') }}" class="btn btn-primary create-screen-btn">Open Account</a>
+                {% endif %}
+            </div>
+
+            <div class="custom-bolt">⚡</div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

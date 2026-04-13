@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SMA{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .page-safe {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .navbar .container-fluid {
+            max-width: 100%;
+            overflow: visible;
+        }
+
+        .navbar,
+        .navbar-collapse {
+            overflow: visible !important;
+        }
+
+        .navbar-nav {
+            flex-wrap: wrap;
+            row-gap: 6px;
+        }
+
+        .nav-link {
+            white-space: nowrap;
+        }
+
+        .nav-search {
+            position: relative;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 999px;
+            padding: 6px 12px;
+            min-width: 150px;
+            max-width: 190px;
+            width: 100%;
+        }
+
+        .nav-search .search-icon {
+            margin-right: 8px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .nav-search input {
+            border: none;
+            outline: none;
+            width: 100%;
+            min-width: 0;
+            font-size: 14px;
+            background: transparent;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            overflow: visible;
+        }
+
+        .user-menu-wrapper {
+            position: relative;
+            display: inline-block;
+            overflow: visible;
+        }
+
+        /* invisible hover bridge so cursor can move down without breaking hover */
+        .user-menu-wrapper::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 240px;
+            height: 24px;
+            background: transparent;
+        }
+
+        .user-menu-trigger {
+            cursor: pointer;
+            font-weight: 600;
+            color: #0d6efd;
+            padding: 8px 12px;
+            border-radius: 10px;
+            transition: 0.2s ease;
+            display: inline-block;
+            white-space: nowrap;
+            border: 1px solid transparent;
+            background: #fff;
+        }
+
+        .user-menu-trigger:hover {
+            background: rgba(13, 110, 253, 0.08);
+            border-color: rgba(13, 110, 253, 0.15);
+        }
+
+        .user-menu-dropdown {
+            position: absolute;
+            top: calc(100% + 18px);
+            right: 0;
+            min-width: 220px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+            padding: 12px;
+            z-index: 5000;
+
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+        }
+
+        .user-menu-wrapper:hover .user-menu-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .user-menu-dropdown a {
+            display: block;
+            text-decoration: none;
+            padding: 11px 12px;
+            border-radius: 10px;
+            color: #111827;
+            font-weight: 500;
+        }
+
+        .user-menu-dropdown a:hover {
+            background: #f3f4f6;
+        }
+
+        @media (max-width: 991.98px) {
+            .nav-search {
+                display: flex !important;
+                margin-top: 12px;
+                max-width: 100%;
+                min-width: 0;
+            }
+
+            .nav-actions {
+                margin-top: 12px;
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .user-menu-wrapper::after {
+                left: 0;
+                right: auto;
+                width: 220px;
+            }
+
+            .user-menu-dropdown {
+                left: 0;
+                right: auto;
+                top: calc(100% + 12px);
+                min-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-safe">
+
+<nav class="navbar navbar-expand-lg custom-navbar sticky-top">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand brand-logo" href="{{ url_for('home') }}">SMA<span>↗</span></a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-4 me-auto">
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('news') }}">News</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('screeners') }}">Screeners</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('insights') }}">Insights</a></li>
+
+                {% if current_user.is_authenticated %}
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('watchlist') }}">Watchlist</a></li>
+                {% endif %}
+            </ul>
+
+            <form class="nav-search d-none d-lg-flex" method="GET" action="{{ url_for('search') }}">
+                <span class="search-icon">⌕</span>
+                <input type="text" name="stock" placeholder="Search stocks">
+            </form>
+
+            <div class="nav-actions ms-3">
+                {% if current_user.is_authenticated %}
+                    <div class="user-menu-wrapper">
+                        <span class="user-menu-trigger">Hi, {{ current_user.username }}</span>
+                        <div class="user-menu-dropdown">
+                            <a href="{{ url_for('create') }}">Create</a>
+                            <a href="{{ url_for('compare') }}">Compare</a>
+                            <a href="{{ url_for('portfolio') }}">Portfolio</a>
+                            <a href="{{ url_for('alerts') }}">Alerts</a>
+                            <a href="{{ url_for('history') }}">History</a>
+                            <a href="{{ url_for('logout') }}">Logout</a>
+                        </div>
+                    </div>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-primary nav-btn">Login</a>
+                    <a href="{{ url_for('signup') }}" class="btn btn-primary nav-btn primary-btn">Open Account</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+                <div class="alert alert-info shadow-sm">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

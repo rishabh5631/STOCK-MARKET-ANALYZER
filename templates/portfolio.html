@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Portfolio{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">Portfolio Tracker</h1>
+
+    <div class="card p-4 shadow-sm mb-4">
+        <form method="POST" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Stock Symbol</label>
+                <input type="text" name="symbol" class="form-control" placeholder="Example: AAPL" required>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Quantity</label>
+                <input type="number" step="0.01" name="quantity" class="form-control" placeholder="Example: 10" required>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Buy Price</label>
+                <input type="number" step="0.01" name="buy_price" class="form-control" placeholder="Example: 180" required>
+            </div>
+
+            <div class="col-md-12">
+                <button type="submit" class="btn btn-primary">Add to Portfolio</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm text-center">
+                <h6>Total Invested</h6>
+                <h4>₹ {{ total_invested }}</h4>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm text-center">
+                <h6>Current Value</h6>
+                <h4>₹ {{ total_current }}</h4>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm text-center">
+                <h6>Total Profit / Loss</h6>
+                <h4 class="{% if total_profit_loss >= 0 %}text-success{% else %}text-danger{% endif %}">
+                    ₹ {{ total_profit_loss }}
+                </h4>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm text-center">
+                <h6>Total Return %</h6>
+                <h4 class="{% if total_return_pct >= 0 %}text-success{% else %}text-danger{% endif %}">
+                    {{ total_return_pct }}%
+                </h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="card p-4 shadow-sm">
+        <h3 class="mb-3">My Holdings</h3>
+
+        {% if items %}
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Quantity</th>
+                        <th>Buy Price</th>
+                        <th>Current Price</th>
+                        <th>Invested</th>
+                        <th>Current Value</th>
+                        <th>P/L</th>
+                        <th>Return %</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td>{{ item.symbol }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>₹ {{ item.buy_price }}</td>
+                        <td>{% if item.current_price is not none %}₹ {{ item.current_price }}{% else %}N/A{% endif %}</td>
+                        <td>₹ {{ item.invested_value }}</td>
+                        <td>{% if item.current_value is not none %}₹ {{ item.current_value }}{% else %}N/A{% endif %}</td>
+                        <td class="{% if item.profit_loss is not none and item.profit_loss >= 0 %}text-success{% else %}text-danger{% endif %}">
+                            {% if item.profit_loss is not none %}₹ {{ item.profit_loss }}{% else %}N/A{% endif %}
+                        </td>
+                        <td class="{% if item.return_pct is not none and item.return_pct >= 0 %}text-success{% else %}text-danger{% endif %}">
+                            {% if item.return_pct is not none %}{{ item.return_pct }}%{% else %}N/A{% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('delete_portfolio_item', item_id=item.id) }}" class="btn btn-outline-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p>No portfolio items added yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Signup{% endblock %}
+
+{% block content %}
+<section class="auth-wrapper">
+    <div class="auth-background-shape shape-1"></div>
+    <div class="auth-background-shape shape-2"></div>
+
+    <div class="auth-card">
+        <div class="auth-header text-center">
+            <h2>Create Account</h2>
+            <p>Signup to save your stock preferences and use personalized tools.</p>
+        </div>
+
+        <form method="POST">
+            <div class="mb-3">
+                <label>Username</label>
+                <input type="text" name="username" class="form-control auth-input" placeholder="Enter your username" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="email" name="email" class="form-control auth-input" placeholder="Enter your email" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Password</label>
+                <input type="password" name="password" class="form-control auth-input" placeholder="Create password" required>
+            </div>
+
+            <button type="submit" class="btn auth-main-btn w-100">Open Account</button>
+        </form>
+
+        <div class="auth-footer-text">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
