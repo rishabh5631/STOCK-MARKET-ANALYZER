@@ -1,0 +1,13 @@
+flask
+flask_sqlalchemy
+flask_login
+werkzeug
+requests
+yfinance
+numpy
+pandas
+plotly
+tensorflow
+scikit-learn
+statsmodels
+matplotlib
